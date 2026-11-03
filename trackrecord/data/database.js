@@ -87,4 +87,8 @@ export const DATABASE = [
   { name: "Wonder Acute", apt: { turf: "G", dirt: "A", sprint: "D", mile: "A", medium: "A", long: "E" } },
   { name: "Zenno Rob Roy", apt: { turf: "A", dirt: "G", sprint: "G", mile: "E", medium: "A", long: "A" } },
   { name: "Hokko Tarumae", apt: { turf: "G", dirt: "A", sprint: "F", mile: "A", medium: "A", long: "E" } },
+  { name: "Daitaku Helios", apt: { turf: "A", dirt: "G", sprint: "B", mile: "A", medium: "B", long: "E" } },
+  { name: "Shinko Windy", apt: { turf: "F", dirt: "A", sprint: "C", mile: "A", medium: "B", long: "G" } },
+  { name: "Twin Turbo", apt: { turf: "F", dirt: "A", sprint: "C", mile: "A", medium: "B", long: "G" } },
+  { name: "Mr. C.B.", apt: { turf: "F", dirt: "A", sprint: "C", mile: "A", medium: "B", long: "G" } },
 ];
