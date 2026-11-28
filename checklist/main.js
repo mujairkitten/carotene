@@ -242,7 +242,7 @@ function wireSections() {
       duration: 8000,
       onAction: () => {
         if (restoreTask(res.task, res.index)) render();
-        else toast("Couldn't undo — that task already exists.", { kind: 'error' });
+        else toast("Couldn't undo. That task already exists.", { kind: 'error' });
       }
     });
   });
@@ -353,7 +353,7 @@ function wireBackup() {
         document.execCommand('copy');
         toast('Backup JSON copied to clipboard.');
       } catch (__) {
-        toast('Copy failed — select the text manually.', { kind: 'error' });
+        toast('Copy failed. Select the text manually.', { kind: 'error' });
       }
     }
   });
@@ -383,7 +383,7 @@ function wireBackup() {
       render();
       toast(`Imported ${res.added} task${res.added === 1 ? '' : 's'} (${res.total} total).`);
     } else {
-      setImportError("Couldn't read that — expected a Checklist export. Nothing was changed.");
+      setImportError("Couldn't read that. Expected a Checklist export. Nothing was changed.");
     }
   });
 
@@ -400,7 +400,7 @@ function wireBackup() {
           render();
           toast(`Imported ${res.added} task${res.added === 1 ? '' : 's'} (${res.total} total).`);
         } else {
-          setImportError("Couldn't read that file — expected a Checklist export. Nothing was changed.");
+          setImportError("Couldn't read that file. Expected a Checklist export. Nothing was changed.");
         }
       };
       reader.readAsText(e.target.files[0]);

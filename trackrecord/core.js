@@ -17,18 +17,18 @@ const GRADE_TIP_SURFACE = {
   B: { pct: "-10%", tip: "≈-0.03 to -0.05 m/s² acceleration. One matching spark usually bumps this to A." },
   C: { pct: "-20%", tip: "≈-0.07 to -0.09 m/s² acceleration. Worth 4-6 sparks before racing seriously." },
   D: { pct: "-30%", tip: "≈-0.10 to -0.14 m/s² acceleration. Push through only if the trophy is required. Needs 7-9 sparks." },
-  E: { pct: "-50%", tip: "≈-0.16 to -0.23 m/s² acceleration — severe. Avoid unless mandatory. Needs atleast 10 sparks." },
-  F: { pct: "-70%", tip: "≈-0.23 to -0.33 m/s² acceleration — near-crippling. Even max sparks (12) only gives you to C." },
-  G: { pct: "-90%", tip: "≈-0.30 to -0.42 m/s² acceleration — worst case. Only for a must-have trophy. Even max sparks (12) only gives you to C." },
+  E: { pct: "-50%", tip: "≈-0.16 to -0.23 m/s² acceleration. Severe. Avoid unless mandatory. Needs at least 10 sparks." },
+  F: { pct: "-70%", tip: "≈-0.23 to -0.33 m/s² acceleration. Near-crippling. Even max sparks (12) only gives you to C." },
+  G: { pct: "-90%", tip: "≈-0.30 to -0.42 m/s² acceleration. Worst case. Only for a must-have trophy. Even max sparks (12) only gives you to C." },
 };
 const GRADE_TIP_DISTANCE = {
   A: { pct: "100%", tip: "Baseline. No penalty to late-race speed or acceleration." },
   B: { pct: "-10%", tip: "≈-0.11 to -0.15 m/s late-race speed. Acceleration still unaffected. One matching spark usually bumps this to A." },
   C: { pct: "-20%", tip: "≈-0.22 to -0.31 m/s late-race speed. Acceleration still unaffected. Worth 4-6 sparks before racing seriously." },
   D: { pct: "-40%", tip: "≈-0.44 to -0.62 m/s late-race speed. Acceleration still holds. Push through only if the trophy is required. Needs 7-9 sparks." },
-  E: { pct: "-60%", tip: "≈-0.66 to -0.93 m/s late-race speed, plus ≈-0.13 to -0.19 m/s² acceleration now too. Avoid unless mandatory. Needs atleast 10 sparks." },
+  E: { pct: "-60%", tip: "≈-0.66 to -0.93 m/s late-race speed, plus ≈-0.13 to -0.19 m/s² acceleration now too. Avoid unless mandatory. Needs at least 10 sparks." },
   F: { pct: "-80%", tip: "≈-0.88 to -1.24 m/s late-race speed, plus ≈-0.16 to -0.23 m/s² acceleration. Even max sparks (12) only gives you to C." },
-  G: { pct: "-90%", tip: "≈-0.99 to -1.39 m/s late-race speed, plus ≈-0.20 to -0.28 m/s² acceleration. Worst case — only for a must-have trophy. Even max sparks (12) only gives you to C." },
+  G: { pct: "-90%", tip: "≈-0.99 to -1.39 m/s late-race speed, plus ≈-0.20 to -0.28 m/s² acceleration. Worst case. Only for a must-have trophy. Even max sparks (12) only gives you to C." },
 };
 const CATS = [
   { key: "turf", label: "Turf", group: "surface", stat: "Acceleration" },
@@ -239,7 +239,7 @@ export async function loadState() {
   } catch (e) {
     console.error("Storage load failed", e);
     storageHealthy = false;
-    showToast("Saved data couldn't be read — starting fresh. Export a backup before making changes.", { kind: 'error', duration: 0 });
+    showToast("Saved data couldn't be read. Starting fresh. Export a backup before making changes.", { kind: 'error', duration: 0 });
   }
   if (storageHealthy) state = normalizeState(parsed);
 }
@@ -269,7 +269,7 @@ export function saveState() {
             console.error("Storage save failed", e);
             const isQuota = e && (e.name === 'QuotaExceededError' || e.code === 22);
             const message = isQuota
-              ? "Storage is full — changes are NOT being saved. Export a backup, then remove old trainees."
+              ? "Storage is full. Changes are NOT being saved. Export a backup, then remove old trainees."
               : "Couldn't save your list in this browser.";
             try {
               window.dispatchEvent(new CustomEvent('cb-toast', { detail: { message, kind: 'error', duration: isQuota ? 0 : 5000 } }));
@@ -361,7 +361,7 @@ function showTooltip(target, catKey, aptValue) {
   const info = GRADE_INFO[grade];
   const tipTable = cat.group === 'surface' ? GRADE_TIP_SURFACE : GRADE_TIP_DISTANCE;
   const tip = tipTable[grade];
-  let html = `<div class="tt-head" style="color:var(--${info.tier}-text)">${cat.label} — ${grade}${alt ? ' / ' + alt.alt : ''}</div>
+  let html = `<div class="tt-head" style="color:var(--${info.tier}-text)">${cat.label}: ${grade}${alt ? ' / ' + alt.alt : ''}</div>
   <div class="tt-stat">${cat.stat} · ${tip.pct}</div>
   <div>${tip.tip}</div>`;
   if (alt) {
@@ -599,7 +599,7 @@ export function removeFromMyList(id) {
     duration: 8000,
     onAction: () => {
       if (state.myList.some(t => traineeNameKey(t.name) === traineeNameKey(removed.name))) {
-        showToast(`Couldn't undo — “${removed.name}” is already in My List.`, { kind: 'error' });
+        showToast(`Couldn't undo. “${removed.name}” is already in My List.`, { kind: 'error' });
         return;
       }
       const at = Math.min(index, state.myList.length);
@@ -655,7 +655,7 @@ export function removeTrophy(tid, trid) {
     onAction: () => {
       const host = state.myList.find(x => x.id === tid);
       if (!host) {
-        showToast(`Couldn't undo — ${t.name} is no longer in My List.`, { kind: 'error' });
+        showToast(`Couldn't undo. ${t.name} is no longer in My List.`, { kind: 'error' });
         return;
       }
       host.trophies.splice(Math.min(index, host.trophies.length), 0, removed);
@@ -682,7 +682,7 @@ export function addTrophyFromInput(tid, rawName) {
 
 const LIGHT_TEXT_TAG_VARS = new Set(['g1', 'g']);
 export function tagFgForVar(varName) {
-  return LIGHT_TEXT_TAG_VARS.has(varName) ? '#fff' : '#12141a';
+  return LIGHT_TEXT_TAG_VARS.has(varName) ? '#fff' : 'var(--ink-inverse)';
 }
 
 export function wireTabArrowNav(container) {

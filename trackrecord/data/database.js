@@ -8,15 +8,15 @@ export const DATABASE = [
   {
     name: "Daiwa Scarlet", apt: {
       turf: "A", dirt: "G", sprint: "F",
-      mile: { base: "A", alt: "B", note: "A on base costume — her \"Nuit Étoilée de Scarlet\" costume lowers this to B." },
+      mile: { base: "A", alt: "B", note: "A on base costume. Her \"Nuit Étoilée de Scarlet\" costume lowers this to B." },
       medium: "A",
-      long: { base: "B", alt: "A", note: "B on base costume — her \"Nuit Étoilée de Scarlet\" costume raises this to A." }
+      long: { base: "B", alt: "A", note: "B on base costume. Her \"Nuit Étoilée de Scarlet\" costume raises this to A." }
     }
   },
   {
     name: "Vodka", apt: {
       turf: "A", dirt: "G", sprint: "F", mile: "A", medium: "A",
-      long: { base: "F", alt: "E", note: "F on base costume — her \"Fiery Aqua Vitae\" costume raises this to E." }
+      long: { base: "F", alt: "E", note: "F on base costume. Her \"Fiery Aqua Vitae\" costume raises this to E." }
     }
   },
   { name: "Maruzensky", apt: { turf: "A", dirt: "D", sprint: "B", mile: "A", medium: "B", long: "C" } },
@@ -33,7 +33,7 @@ export const DATABASE = [
   {
     name: "Haru Urara", apt: {
       turf: "G", dirt: "A", sprint: "A",
-      mile: { base: "B", alt: "A", note: "B on base costume — her \"New Year ♪ New Urara!\" costume raises this to A." },
+      mile: { base: "B", alt: "A", note: "B on base costume. Her \"New Year ♪ New Urara!\" costume raises this to A." },
       medium: "G", long: "G"
     }
   },

@@ -161,8 +161,8 @@ export function renderMyList() {
   if (state.myList.length === 0) {
     emptyEl.style.display = "block";
     emptyEl.innerHTML = state.settings.allowCustomTrainees
-      ? `Your list is empty — add trainees from the database above, or add a custom one. <button class="btn small" id="empty-import-btn">Import backup</button>`
-      : `Your list is empty — add trainees from the database above. <button class="btn small" id="empty-import-btn">Import backup</button>`;
+      ? `Your list is empty. Add trainees from the database above, or add a custom one. <button class="btn small" id="empty-import-btn">Import backup</button>`
+      : `Your list is empty. Add trainees from the database above. <button class="btn small" id="empty-import-btn">Import backup</button>`;
     const importBtn = document.getElementById('empty-import-btn');
     if (importBtn) importBtn.addEventListener('click', openBackupModal);
     wrap.innerHTML = "";
@@ -361,7 +361,7 @@ function renderRaceSuggestions(trainee, query, box, inputEl) {
   const customAllowed = state.settings.allowCustomTrophies;
   const SUGGEST_CAP = 20;
   if (matches.length === 0) {
-    box.innerHTML = `<div class="race-suggest-empty">${q ? (customAllowed ? "No matching race — Enter adds it as a custom trophy." : "No matching race. Custom trophies are disabled in settings.") : "Type to search the race calendar."}</div>`;
+    box.innerHTML = `<div class="race-suggest-empty">${q ? (customAllowed ? "No matching race. Enter adds it as a custom trophy." : "No matching race. Custom trophies are disabled in settings.") : "Type to search the race calendar."}</div>`;
   } else {
     const shown = matches.slice(0, SUGGEST_CAP);
     box.innerHTML = shown.map((r, i) => {
@@ -383,7 +383,7 @@ function renderRaceSuggestions(trainee, query, box, inputEl) {
           <span class="mini-tag" style="background:var(--${distTier});color:${tagFgForVar(distTier)}">${escapeHtml(r.distance)} ${escapeHtml(distGrade)}</span>
         </span>
       </div>`;
-    }).join("") + (matches.length > SUGGEST_CAP ? `<div class="race-suggest-empty">Showing ${SUGGEST_CAP} of ${matches.length} — keep typing to narrow.</div>` : "");
+    }).join("") + (matches.length > SUGGEST_CAP ? `<div class="race-suggest-empty">Showing ${SUGGEST_CAP} of ${matches.length}. Keep typing to narrow.</div>` : "");
   }
   box.classList.add('show');
   if (inputEl) inputEl.setAttribute('aria-expanded', 'true');
@@ -395,7 +395,7 @@ function myCardHtml(t) {
   const weak = weakAptitudes(t.aptitudes);
   const focusHtml = weak.length
     ? `<div class="focus-line"><b>Needs sparks:</b> ${weak.map(w => `${w.label} (${w.grade})`).join(", ")}</div>`
-    : `<div class="focus-line clear"><b>Aptitudes clear</b> — nothing below C.</div>`;
+    : `<div class="focus-line clear"><b>Aptitudes clear</b>: nothing below C.</div>`;
 
   const total = t.trophies.length;
   const done = t.trophies.filter(x => x.checked).length;

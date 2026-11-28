@@ -10,6 +10,9 @@
   --ink: #eef0f5;
   --ink-dim: #9aa3b8;
   --ink-faint: #7a8494;
+  /* Dark text on coloured surfaces (accent/grade backgrounds,
+     focus outlines, tag foregrounds). Was hard-coded #12141a. */
+  --ink-inverse: #12141a;
   --accent: #22b573;
   --accent-dim: #1a8f5a;
   --accent2: #2bcfa8;
@@ -40,7 +43,11 @@
   --d-text: var(--d);
   --e-text: var(--e);
   --f-text: var(--f);
-  --g-text: var(--g);
+  /* G text is NOT var(--g): #c23f5a is 3.18:1 on the dark tooltip
+     (needs 4.5:1). #dd5f78 keeps the rose hue and clears 4.5:1
+     (4.96:1 on panel, 5.15:1 on the tooltip). */
+  --g-text: #dd5f78;
+
   font-family: "Quicksand", sans-serif;
 }
 @keyframes modal-enter {
@@ -107,7 +114,7 @@ body.light.dirt {
   left: 12px;
   z-index: 2000;
   background: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
   font-weight: 700;
   font-size: 13px;
   padding: 8px 14px;
@@ -125,7 +132,7 @@ body.light .skip-link {
 .sort-btn.active:focus-visible,
 .db-pagination .page-number.active:focus-visible,
 .nav-pos-btn.active:focus-visible {
-  outline-color: #12141a;
+  outline-color: var(--ink-inverse);
 }
 body.light .cal-tab-btn.active:focus-visible,
 body.light .sort-btn.active:focus-visible,
@@ -134,7 +141,7 @@ body.light .nav-pos-btn.active:focus-visible {
   outline-color: #fff;
 }
 .skip-link:focus-visible {
-  outline-color: #12141a;
+  outline-color: var(--ink-inverse);
 }
 body.light .skip-link:focus-visible {
   outline-color: #fff;
@@ -238,7 +245,7 @@ body.light .topbar-inner > .carotene-wrap {
   justify-content: center;
   margin: 0;
   border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
-  border-radius: 14px;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--accent) 8%, var(--panel-2));
   color: var(--accent2);
   box-shadow: 0 0 8px rgba(var(--accent-rgb), .07);
@@ -249,7 +256,7 @@ body.light .topbar-inner > .carotene-wrap {
   fill: currentColor;
 }
 .brand-check {
-  stroke: #12141a;
+  stroke: var(--ink-inverse);
 }
 body.light .brand-check {
   stroke: #fff;
@@ -299,7 +306,7 @@ body.light .brand-check {
 }
 .btn.small {
   padding: 5px 12px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .btn.ghost {
   background: transparent;
@@ -442,7 +449,7 @@ body.nav-top .cal-sidebar {
 .carotene-panel-brand:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 .carotene-panel-mark {
   flex: 0 0 auto;
@@ -475,10 +482,10 @@ body.nav-top .cal-sidebar {
   
   padding: calc(.2em - .5px) .5em calc(.2em + .5px);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--panel);
   color: var(--ink-dim);
-  font-size: .6em;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: .04em;
@@ -509,7 +516,7 @@ body.nav-top .cal-sidebar {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.3;
   text-align: center;
   color: var(--ink-dim);
@@ -549,7 +556,7 @@ body.light .carotene-panel-item-mark-amber {
 
 .carotene-panel-item.is-soon .carotene-panel-item-mark {
   border: 1.5px dashed var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 .carotene-panel-item.is-soon {
   color: var(--ink-faint);
@@ -560,7 +567,7 @@ body.nav-top .carotene-panel {
 }
 .settings-group-label {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -616,7 +623,7 @@ body.nav-top .carotene-panel {
 }
 .nav-pos-btn {
   height: 34px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--ink-dim);
@@ -640,7 +647,7 @@ body.nav-top .carotene-panel {
 .nav-pos-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
   box-shadow: 0 0 10px rgba(var(--accent-rgb), .4);
 }
 .nav-pos-btn:disabled {
@@ -903,7 +910,7 @@ section.block {
 .db-pagination .page-number.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
   box-shadow: 0 0 10px rgba(var(--accent-rgb), .3);
 }
 body.light .db-pagination .page-number.active {
@@ -912,7 +919,7 @@ body.light .db-pagination .page-number.active {
 .db-card {
   background: var(--faux-glass-card-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -939,11 +946,11 @@ body.light .db-pagination .page-number.active {
   position: absolute;
   top: 10px;
   right: 12px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink-dim);
   background: var(--panel-2);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 2px 6px;
   flex-shrink: 0;
 }
@@ -968,13 +975,13 @@ body.light .db-pagination .page-number.active {
   gap: 5px;
   flex-wrap: wrap;
   border: 1px solid var(--line);
-  border-radius: 21px;
+  border-radius: 16px;
   padding: 8px;
   background: var(--panel-2);
 }
 .chip {
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 12px;
   letter-spacing: .01em;
   padding: 5px 10px;
@@ -1012,14 +1019,14 @@ body.light .chip:hover {
   font-size: 14px;
   font-weight: 600;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
 }
 .mycard {
   background: var(--glass-bg-soft);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 18px;
   box-shadow: var(--glass-highlight);
   position: relative;
@@ -1029,7 +1036,7 @@ body.light .chip:hover {
   z-index: 60;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .mycard, .cal-trainee-card, .cal-tool-box, .modal-box { background: var(--panel); }
+  .mycard, .cal-trainee-card { background: var(--panel); }
 }
 .mycard:hover,
 .mycard:focus-within {
@@ -1067,7 +1074,7 @@ body.light .focus-line {
   color: #8a6100;
 }
 .focus-line b {
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: .03em;
   font-weight: 700;
 }
@@ -1088,7 +1095,7 @@ body.light .focus-line.clear {
   margin-bottom: 8px;
 }
 .trophy-top .label {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--ink-dim);
@@ -1108,7 +1115,7 @@ body.light .focus-line.clear {
   transition: width .3s ease;
 }
 .progress-pct {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   min-width: 66px;
   text-align: right;
@@ -1225,7 +1232,7 @@ body.light .focus-line.clear {
   color: var(--ink);
 }
 .race-date {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-dim);
 }
@@ -1236,23 +1243,23 @@ body.light .focus-line.clear {
 }
 .race-grade-tag {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 7px;
   border-radius: 999px;
-  color: #12141a;
+  color: var(--ink-inverse);
   border: none;
   flex-shrink: 0;
 }
 .mini-tag {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 7px;
   border-radius: 999px;
-  color: #12141a;
+  color: var(--ink-inverse);
   white-space: nowrap;
 }
 .trophy-date {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-dim);
   white-space: nowrap;
@@ -1260,7 +1267,7 @@ body.light .focus-line.clear {
 .trainee-icon {
   width: var(--icon-size, 32px);
   height: var(--icon-size, 32px);
-  border-radius: calc(var(--icon-size, 32px) * 0.28);
+  border-radius: 12px;
   background: var(--panel-2);
   border: 1px solid var(--line);
   flex-shrink: 0;
@@ -1288,7 +1295,7 @@ body.light .focus-line.clear {
   width: 100%;
   height: 100%;
   font-weight: 700;
-  font-size: calc(var(--icon-size, 32px) * 0.4);
+  font-size: max(12px, calc(var(--icon-size, 32px) * 0.4));
   color: var(--ink-dim);
 }
 #tooltip {
@@ -1301,7 +1308,7 @@ body.light .focus-line.clear {
   padding: 10px 12px;
   width: 220px;
   max-width: calc(100vw - 32px);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--ink);
@@ -1363,7 +1370,7 @@ body.light .toast {
   margin-bottom: 3px;
 }
 #tooltip .tt-stat {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-dim);
   margin-bottom: 6px;
@@ -1428,7 +1435,7 @@ body.light .toast {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 16px;
   display: flex;
   align-items: stretch;
@@ -1465,11 +1472,11 @@ body.light .toast {
 .cal-trainee-card-chips .apt-container {
   padding: 6px;
   gap: 4px;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 .cal-trainee-card-chips .chip {
   padding: 4px 8px;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 .cal-trainee-name {
   font-weight: 700;
@@ -1480,11 +1487,9 @@ body.light .toast {
   white-space: nowrap;
 }
 .cal-tool-box {
-  background: var(--glass-bg-soft);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--panel);
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 14px 16px;
   box-shadow: var(--glass-highlight);
   position: relative;
@@ -1576,7 +1581,7 @@ body.light .toast {
 }
 .cal-tab-btn.active {
   background: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
   border-color: var(--accent);
   box-shadow: 0 0 12px rgba(var(--accent-rgb), .4);
 }
@@ -1587,7 +1592,7 @@ body.light .toast {
 }
 .cal-cell-label {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1595,7 +1600,7 @@ body.light .toast {
 }
 .cal-cell {
   border: 1px solid var(--glass-border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px;
   background: var(--faux-glass-card-bg);
   display: flex;
@@ -1616,9 +1621,9 @@ body.light .toast {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 3px 2px;
   min-width: 0;
   position: relative;
@@ -1635,7 +1640,7 @@ body.light .toast {
 }
 .drag-handle {
   color: var(--ink-dim);
-  font-size: 11px;
+  font-size: 12px;
   flex-shrink: 0;
   line-height: 1;
 }
@@ -1663,11 +1668,11 @@ body.light .toast {
 .cal-race-move {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--ink-dim);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1;
   padding: 0;
   display: inline-flex;
@@ -1688,7 +1693,7 @@ body.light .toast {
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--ink-dim);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   padding: 0;
   display: flex;
@@ -1700,7 +1705,7 @@ body.light .toast {
 .cal-race-add-btn:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
 }
 body.light .cal-race-add-btn:hover {
   color: #fff;
@@ -1714,10 +1719,10 @@ body.light .cal-race-add-btn:hover {
 }
 .cal-grade-tag {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   padding: 1px 7px;
   border-radius: 999px;
-  color: #12141a;
+  color: var(--ink-inverse);
   flex-shrink: 0;
 }
 .cal-race-info {
@@ -1736,7 +1741,7 @@ body.light .cal-race-add-btn:hover {
   max-width: 100%;
 }
 .cal-race-sub {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-dim);
   white-space: nowrap;
@@ -1805,12 +1810,12 @@ body.light .cal-race-add-btn:hover {
   transform: rotate(180deg);
   background: var(--accent);
   border-color: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
 }
 .cal-trainee-name-btn:hover .cal-trainee-arrow.open,
 .inline-cal-toggle:hover .cal-trainee-arrow.open {
   border-color: var(--accent-dim);
-  color: #12141a;
+  color: var(--ink-inverse);
 }
 .cal-trainee-panel {
   position: absolute;
@@ -1820,7 +1825,7 @@ body.light .cal-race-add-btn:hover {
   margin-top: 10px;
   background: var(--faux-glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 12px;
   z-index: 96;
   box-shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 0 18px rgba(var(--accent-rgb), .14);
@@ -1847,7 +1852,7 @@ body.light .cal-race-add-btn:hover {
 }
 .sort-btn {
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   padding: 4px 10px;
   min-height: 24px;
   border-radius: 999px;
@@ -1858,12 +1863,12 @@ body.light .cal-race-add-btn:hover {
 }
 .sort-btn.active {
   background: var(--accent);
-  color: #12141a;
+  color: var(--ink-inverse);
   border-color: var(--accent);
 }
 .cal-trainee-group-label {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1909,11 +1914,11 @@ body.light .cal-race-add-btn:hover {
   color: inherit;
   text-align: left;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 .cal-trainee-current {
   font-weight: 700;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--accent2);
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -1954,9 +1959,7 @@ body.light .cal-race-add-btn:hover {
   animation: modal-enter .28s cubic-bezier(.2, .75, .25, 1) both;
 }
 .modal-box {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--panel);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   padding: 20px 22px;
@@ -2010,7 +2013,7 @@ body.light .cal-race-add-btn:hover {
   color: var(--accent2);
   background: var(--panel-2);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 10px 16px;
   margin-bottom: 16px;
 }
@@ -2022,7 +2025,7 @@ body.light .cal-race-add-btn:hover {
 }
 .version-item span {
   color: var(--ink-dim);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1;
@@ -2045,7 +2048,7 @@ body.light .cal-race-add-btn:hover {
   width: 100%;
   min-height: 200px;
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -2075,7 +2078,7 @@ body.light .cal-race-add-btn:hover {
   color: var(--f-text);
   background: color-mix(in srgb, var(--f) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--f) 45%, transparent);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   margin-bottom: 10px;
 }
@@ -2083,13 +2086,13 @@ body.light .cal-race-add-btn:hover {
   display: none;
 }
 .backup-export-meta {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-dim);
   margin: 10px 0 0;
 }
 .backup-section-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -2146,7 +2149,7 @@ body.light .cal-race-add-btn:hover {
 .about-section-label {
   margin-bottom: 6px;
   color: var(--accent2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -2160,7 +2163,7 @@ body.light .cal-race-add-btn:hover {
 }
 .about-credit {
   color: var(--ink-dim) !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   line-height: 1.6 !important;
 }
 .about-credit a {
@@ -2214,12 +2217,12 @@ body.light .cal-race-add-btn:hover {
     width: 300px;
     max-width: 80vw;
   }
-  .mycard, .cal-trainee-card, .cal-tool-box, .modal-box {
+  .mycard, .cal-trainee-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: var(--faux-glass-bg); 
   }
-  body.light .mycard, body.light .cal-trainee-card, body.light .cal-tool-box, body.light .modal-box {
+  body.light .mycard, body.light .cal-trainee-card {
     background: var(--panel);
   }
 }

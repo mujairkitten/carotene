@@ -10,6 +10,9 @@
   --ink: #eef0f5;
   --ink-dim: #9aa3b8;
   --ink-faint: #7a8494;
+  /* Dark text on coloured surfaces (accent/grade backgrounds,
+     focus outlines, tag foregrounds). Was hard-coded #12141a. */
+  --ink-inverse: #12141a;
   --accent: #22b573;
   --accent-dim: #1a8f5a;
   --accent2: #2bcfa8;
@@ -164,7 +167,7 @@ body.light .cl svg { opacity: calc(var(--o) * 1.6); }
   padding: 1rem;
   background: var(--faux-glass-card-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: 16px;
   box-shadow: var(--glass-highlight);
   color: inherit;
   text-decoration: none;
@@ -200,7 +203,7 @@ a.tool:focus-visible {
   height: 3rem;
   display: grid;
   place-items: center;
-  border-radius: 15px;
+  border-radius: 16px;
   background: rgba(34, 181, 115, .08);
   border: 1px solid rgba(34, 181, 115, .38);
 }
@@ -215,7 +218,7 @@ body.light .tool-mark-amber { color: #c2651c; }
 
 .tool-mark svg { width: 1.875rem; height: 1.875rem; display: block; }
 
-.tm-check { stroke: #12141a; }
+.tm-check { stroke: var(--ink-inverse); }
 body.light .tm-check { stroke: #fff; }
 
 .tool-name {
@@ -323,14 +326,14 @@ a.tool:focus-visible .tool-more {
 .brand-beta {
   display: inline-block;
   position: relative;
-  top: -1.05em;
+  top: -.7em;
   margin-left: .45em;
   padding: .1em .45em;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--panel);
   color: var(--ink-dim);
-  font-size: .42em;
+  font-size: .6em;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .04em;
@@ -385,7 +388,7 @@ body.dirt .dock-edge-dirt { display: block; }
   align-items: center;
   gap: 4px;
   padding: 2px;
-  border-radius: 15px;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--panel-2) 80%, transparent);
   border: 1px solid var(--glass-border);
 }
@@ -523,7 +526,7 @@ body.modal-open {
   color: var(--accent2);
   background: var(--panel-2);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 10px 16px;
   margin-bottom: 16px;
 }
@@ -537,7 +540,7 @@ body.modal-open {
 
 .about-meta-item span {
   color: var(--ink-dim);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1;
@@ -565,7 +568,7 @@ body.modal-open {
 .about-label {
   margin-bottom: 6px;
   color: var(--accent2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -590,7 +593,7 @@ body.modal-open {
 .about-body a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .skip-link {

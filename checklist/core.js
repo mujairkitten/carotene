@@ -115,7 +115,7 @@ export function loadState() {
     }
   } catch (e) {
     storageHealthy = false;
-    toast("Saved data couldn't be read — starting fresh. Nothing will be saved until you reload.", { kind: 'error', duration: 0 });
+    toast("Saved data couldn't be read. Starting fresh. Nothing will be saved until you reload.", { kind: 'error', duration: 0 });
   }
   const src = isPlainObject(raw) ? raw : {};
   state.tasks = normalizeTasks(src.tasks);

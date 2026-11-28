@@ -328,7 +328,7 @@ function importListFromText(text) {
     showToast(parts.join('. ') + '.');
     return true;
   } catch (e) {
-    showToast("Couldn't read that — expected a Track Record export.", { kind: 'error' });
+    showToast("Couldn't read that. Expected a Track Record export.", { kind: 'error' });
     return false;
   }
 }
@@ -336,7 +336,7 @@ function importListFromText(text) {
 function importList(file, onDone) {
   if (!file) return;
   if (typeof file.size === 'number' && file.size > MAX_STORED_BYTES) {
-    showToast("That file is too large — expected a Track Record export under 2MB.", { kind: 'error' });
+    showToast("That file is too large. Expected a Track Record export under 2MB.", { kind: 'error' });
     if (typeof onDone === 'function') onDone(false);
     return;
   }
@@ -420,7 +420,7 @@ export function wireBackupModal() {
   if (exportFileBtn) exportFileBtn.addEventListener('click', () => {
     if (Date.now() < exportCooldownUntil) {
       const remaining = Math.ceil((exportCooldownUntil - Date.now()) / 1000);
-      showToast(`Export is on cooldown — ready in ${remaining}s.`);
+      showToast(`Export is on cooldown. Ready in ${remaining}s.`);
       return;
     }
     exportList();
@@ -441,7 +441,7 @@ export function wireBackupModal() {
         document.execCommand('copy');
         showToast('Backup JSON copied to clipboard.');
       } catch (__) {
-        showToast('Copy failed — select the text manually.', { kind: 'error' });
+        showToast('Copy failed. Select the text manually.', { kind: 'error' });
       }
     }
   });
@@ -474,14 +474,14 @@ export function wireBackupModal() {
       importTextarea.value = '';
       setImportError('');
     } else {
-      setImportError("Couldn't read that — expected a Track Record export. Nothing was changed.");
+      setImportError("Couldn't read that. Expected a Track Record export. Nothing was changed.");
     }
   });
   if (importTextarea) importTextarea.addEventListener('input', () => setImportError(''));
 
   if (importFileInput) importFileInput.addEventListener('change', e => {
     if (e.target.files[0]) {
-      importList(e.target.files[0], (ok) => setImportError(ok ? '' : "Couldn't read that file — expected a Track Record export. Nothing was changed."));
+      importList(e.target.files[0], (ok) => setImportError(ok ? '' : "Couldn't read that file. Expected a Track Record export. Nothing was changed."));
     }
     e.target.value = '';
   });

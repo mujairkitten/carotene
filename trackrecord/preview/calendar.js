@@ -126,7 +126,7 @@ export function calGradeColor(grade) {
 }
 
 export function calGradeFg(grade) {
-  return grade === 'G1' ? '#fff' : '#12141a';
+  return grade === 'G1' ? '#fff' : 'var(--ink-inverse)';
 }
 function calRaceRowHtml(r, opts) {
   const draggable = !!opts.draggable;
@@ -181,7 +181,7 @@ function calGridHtml(t, yearGroup, opts) {
 function calOobHtml(t) {
   const oob = t.trophies.filter(tr => !tr.track);
   if (oob.length === 0) {
-    return `<div class="empty-note" style="margin-top:8px;">No Out-of-Bond trophies yet — add a custom trophy from My List.</div>`;
+    return `<div class="empty-note" style="margin-top:8px;">No Out-of-Bond trophies yet. Add a custom trophy from My List.</div>`;
   }
   return `<div class="cal-oob-list">${oob.map(tr => `
     <div class="trophy-item ${tr.checked ? 'checked' : ''}">
@@ -366,7 +366,7 @@ function calTraineeListsHtml(activeTrainee) {
       ${iconHtml(d.name, 28)}
       <span class="cal-trainee-row-name">${escapeHtml(d.name)}</span>
       <button class="btn small" data-addswitch="${escapeAttr(d.name)}" aria-label="Add to my list: ${escapeAttr(d.name)}">+ Add to my list</button>
-    </div>`).join("") + (otherRows.length > TRAINEE_CAP ? `<div class="cal-trainee-empty">Showing ${TRAINEE_CAP} of ${otherRows.length} — keep typing to narrow.</div>` : "") || `<div class="cal-trainee-empty">No matches.</div>`;
+    </div>`).join("") + (otherRows.length > TRAINEE_CAP ? `<div class="cal-trainee-empty">Showing ${TRAINEE_CAP} of ${otherRows.length}. Keep typing to narrow.</div>` : "") || `<div class="cal-trainee-empty">No matches.</div>`;
 
   return `
     <div class="cal-trainee-group-label">In My List</div>
